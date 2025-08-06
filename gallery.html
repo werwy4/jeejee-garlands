@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Jeejee Garlands</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+        .gallery-item {
+            background: #fff0f5;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 220px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Popup Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            text-align: center;
+            padding-top: 50px;
+        }
+        .lightbox img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+        .lightbox span {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+<header class="main-header">
+   <div class="logo">
+        <img src="logo.jpeg" alt="Jeejee Garlands Logo">
+        <h1>Jeejee Garlands</h1>
+    </div>
+
+</header>
+
+<nav style="background-color: pink; text-align: center; padding: 10px;">
+    <a href="index.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Home</a>
+    <a href="gallery.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Gallery</a>
+    <a href="prices.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Prices</a>
+    <a href="order.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Order</a>
+    <a href="contact.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Contact</a>
+    <a href="other-services.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Other Services</a>
+</nav>
+
+
+<div class="gallery-container">
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Jeejee Garlands</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+        }
+        .gallery-item {
+            background: #fff0f5;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery-item img {
+            width: 220px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Popup Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            text-align: center;
+            padding-top: 50px;
+        }
+        .lightbox img {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+        .lightbox span {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+
+
+<div class="gallery-container">
+    <div class="gallery-item"><img src="garland%20images/flower%201.jpeg" alt="Garland 1" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%202.jpeg" alt="Garland 2" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%203.jpeg" alt="Garland 3" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%204.jpeg" alt="Garland 4" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%205.jpeg" alt="Garland 5" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%206.jpeg" alt="Garland 6" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%208.jpeg" alt="Garland 7" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%209.jpeg" alt="Garland 8" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%2010.jpeg" alt="Garland 9" onclick="openLightbox(this.src)"></div>
+    <div class="gallery-item"><img src="garland%20images/flower%2011.jpeg" alt="Garland 10" onclick="openLightbox(this.src)"></div>
+</div>
+
+<!-- Lightbox Popup -->
+<div id="lightbox" class="lightbox">
+    <span onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+
+<script>
+    function openLightbox(src) {
+        document.getElementById('lightbox').style.display = 'block';
+        document.getElementById('lightbox-img').src = src;
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const params = new URLSearchParams(window.location.search);
+    const searchTerm = params.get("search")?.toLowerCase();
+
+    if (searchTerm) {
+        document.querySelectorAll(".gallery-item").forEach(item => {
+            const title = item.querySelector("img").alt.toLowerCase();
+            if (!title.includes(searchTerm)) {
+                item.style.display = "none";
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
+
+</div>
+
+<!-- Lightbox Popup -->
+<div id="lightbox" class="lightbox">
+    <span onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<footer>
+    <p>© 2025 Jeejee Garlands | All Rights Reserved</p>
+</footer>
+
+<script>
+    function openLightbox(src) {
+        document.getElementById('lightbox').style.display = 'block';
+        document.getElementById('lightbox-img').src = src;
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Jeejee Garlands</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        header {
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            text-align: center;
+        }
+        header h1 {
+            color: red;
+            font-size: 2.2rem;
+        }
+        nav {
+            text-align: center;
+            background: black;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .product h3 {
+            margin: 10px 0;
+            color: red;
+        }
+        .product p {
+            font-weight: bold;
+            color: green;
+        }
+        .product button {
+            background: red;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .product button:hover {
+            background: darkred;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: black;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Header -->
+<header class="main-header">
+    <div class="logo">
+        <img src="logo.jpeg" alt="Jeejee Garlands Logo">
+        <h1>Jeejee Garlands</h1>
+    </div>
+
+</header>
+
+
+
+<nav style="background-color: pink; text-align: center; padding: 10px;">
+    <a href="index.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Home</a>
+    <a href="gallery.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Gallery</a>
+    <a href="prices.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Prices</a>
+    <a href="order.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Order</a>
+    <a href="contact.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Contact</a>
+    <a href="other-services.html" style="color: red; font-weight: bold; text-decoration: none; margin: 0 20px;">Other Services</a>
+</nav>
+
+
+<div class="container">
+    <div class="product">
+        <img src="garland%20images/flower%206.jpeg" alt="Wedding Garland">
+        <h3>Wedding Garland</h3>
+        <p>$50 + Delivery</p>
+        <button onclick="window.location.href='order.html'">Order Now</button>
+    </div>
+
+    <div class="product">
+        <img src="garland%20images/flower%201.jpeg" alt="Hair Flowers">
+        <h3>Hair Flowers</h3>
+        <p>$15 + Delivery</p>
+        <button onclick="window.location.href='order.html'">Order Now</button>
+    </div>
+
+    <div class="product">
+        <img src="garland%20images/flower%205.jpeg" alt="Event Garland">
+        <h3>Event Garland</h3>
+        <p>$40 + Delivery</p>
+        <button onclick="window.location.href='order.html'">Order Now</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2025 Jeejee Garlands | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

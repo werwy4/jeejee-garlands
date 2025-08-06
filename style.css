@@ -1,0 +1,168 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #fff0f5;
+    color: #333;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffe4ec;
+    padding: 10px 20px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    height: 60px;
+    margin-right: 10px;
+}
+.logo h1 {
+    font-family: 'Great Vibes', cursive;
+    color: #e60023; /* Red Title */
+    font-size: 2rem;
+}
+.search-bar {
+    flex-grow: 1;
+    max-width: 500px;
+    display: flex;
+}
+.search-bar input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+}
+.search-bar button {
+    background: #e60023;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+.header-icons a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #e60023;
+    font-weight: bold;
+}
+
+/* Navigation */
+.main-nav {
+    background: #ffccd5;
+    text-align: center;
+    padding: 10px;
+}
+.main-nav a {
+    text-decoration: none;
+    color: #e60023;
+    font-weight: bold;
+    margin: 0 15px;
+}
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Banner */
+.banner {
+    background: url("garland%20images/flower%205.jpeg") center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+.banner-text h2 {
+    font-size: 2rem;
+}
+.banner-text p {
+    font-size: 1.2rem;
+}
+.btn {
+    display: inline-block;
+    background: #e60023;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.btn:hover {
+    background: darkred;
+}
+
+/* Featured Products */
+.section-title {
+    background: #ffe4ec;
+    color: #e60023;
+    padding: 10px;
+    text-align: center;
+    margin-top: 0;
+}
+.product-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+}
+.product-card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    border-radius: 8px;
+    width: 200px;
+}
+.product-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* Offers */
+.offers ul {
+    list-style: none;
+    text-align: center;
+    padding: 0;
+}
+.offers li {
+    background: white;
+    margin: 5px auto;
+    padding: 8px;
+    max-width: 300px;
+    border-radius: 5px;
+}
+/* Common Header */
+.main-header {
+    background-color: #ffe4ec; /* Pink background */
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.logo-img {
+    height: 60px;
+    width: auto;
+    border-radius: 5px;
+}
+
+.logo-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: red;
+}
+
+/* Footer */
+footer {
+    background: #ffe4ec;
+    text-align: center;
+    padding: 10px;
+    color: #e60023;
+}

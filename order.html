@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - Jeejee Garlands</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-selection {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .gallery-selection input[type="radio"] {
+            display: none;
+        }
+        .gallery-selection img {
+            width: 150px;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .gallery-selection input[type="radio"]:checked + img {
+            border-color: red;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .price-display {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: green;
+            margin-top: 10px;
+        }
+        .btn {
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: darkred;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff5f7;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="logo">
+        <img src="logo.jpeg" alt="Jeejee Garlands Logo">
+        <h1>Jeejee Garlands</h1>
+    </div>
+
+</header>
+
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="prices.html">Prices</a>
+    <a href="order.html">Order</a>
+    <a href="contact.html">Contact</a>
+    <a href="other-services.html">Other Services</a>
+</nav>
+
+<div class="container">
+    <h2>Choose Your Garland</h2>
+
+    <div class="gallery-selection">
+        <label>
+            <input type="radio" name="garland-choice" value="Wedding Garland|50" onchange="updatePrice()">
+            <img src="garland images/flower 6.jpeg" alt="Wedding Garland">
+            <p>Wedding Garland - $50</p>
+        </label>
+        <label>
+            <input type="radio" name="garland-choice" value="Festival Garland|40" onchange="updatePrice()">
+            <img src="garland images/flower 1.jpeg" alt="Festival Garland">
+            <p>Festival Garland - $40</p>
+        </label>
+        <label>
+            <input type="radio" name="garland-choice" value="Custom Garland|60" onchange="updatePrice()">
+            <img src="garland images/flower 5.jpeg" alt="Custom Garland">
+            <p>Custom Design - $60+</p>
+        </label>
+    </div>
+
+    <h3>Or Upload Your Own Design</h3>
+    <input type="file" name="custom-garland" accept="image/*">
+
+    <h3>Special Instructions</h3>
+    <textarea name="description" id="description" rows="4" placeholder="Write your special requirements here..."></textarea>
+
+    <h3>Extras</h3>
+    <label><input type="checkbox" id="looseFlowers" onchange="updatePrice()"> Add Loose Flowers (+$15)</label><br>
+    <label><input type="checkbox" id="courier" onchange="updatePrice()"> Courier Delivery (+$10)</label><br>
+    <label><input type="checkbox" id="firstOrder" onchange="updatePrice()"> First Order - 20% OFF</label><br>
+    <label><input type="checkbox" id="referral" onchange="updatePrice()"> Referral - 10% OFF</label><br>
+
+    <div class="price-display">
+        Total Price: <span id="finalPrice">$0.00</span>
+    </div>
+
+    <br>
+    <button class="btn" onclick="addToCart()">Add to Cart</button>
+    <button class="btn" onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+let finalAmount = 0;
+let selectedProductName = "";
+
+// Price calculation
+function updatePrice() {
+    let selectedGarland = document.querySelector('input[name="garland-choice"]:checked');
+    let basePrice = 0;
+    if (selectedGarland) {
+        let parts = selectedGarland.value.split("|");
+        selectedProductName = parts[0];
+        basePrice = parseFloat(parts[1]);
+    }
+
+    if (document.getElementById('looseFlowers').checked) basePrice += 15;
+    if (document.getElementById('courier').checked) basePrice += 10;
+
+    if (document.getElementById('firstOrder').checked) basePrice *= 0.8;
+    if (document.getElementById('referral').checked) basePrice *= 0.9;
+
+    finalAmount = basePrice.toFixed(2);
+    document.getElementById('finalPrice').innerText = "$" + finalAmount;
+}
+
+// Save to cart
+function addToCart() {
+    if (!selectedProductName || finalAmount <= 0) {
+        alert("Please select a garland before adding to cart.");
+        return;
+    }
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({
+        name: selectedProductName,
+        price: finalAmount,
+        notes: document.getElementById("description").value
+    });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("✅ Added to cart!");
+}
+
+// Place Order
+function placeOrder() {
+    if (!selectedProductName || finalAmount <= 0) {
+        alert("Please select a garland before placing order.");
+        return;
+    }
+    alert("✅ Order placed for " + selectedProductName + " - $" + finalAmount);
+}
+</script>
+
+</body>
+</html>
